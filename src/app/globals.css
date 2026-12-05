@@ -24,12 +24,15 @@ html {
   scroll-padding-top: 92px;
   background-color: var(--bg-parchment);
   color: var(--ink-primary);
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
   background-color: var(--bg-parchment);
   color: var(--ink-primary);
   overflow-x: clip;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -69,9 +72,10 @@ body {
     0 28px 56px -24px rgba(0, 0, 0, 0.75);
 }
 
-/* Perforated Reader Pass Ticket with semicircular side notches */
+/* Perforated Reader Pass Ticket with semicircular side notches (strictly clipped inside card) */
 .reader-ticket {
   position: relative;
+  overflow: hidden;
   background: linear-gradient(180deg, #fdfbf7 0%, #f5efe3 100%);
   border: 1.5px solid rgba(24, 22, 20, 0.22);
   box-shadow:
@@ -81,7 +85,14 @@ body {
 
 .ticket-divider {
   position: relative;
+  margin-inline: -1.25rem;
   border-top: 1.5px dashed rgba(24, 22, 20, 0.24);
+}
+
+@media (min-width: 640px) {
+  .ticket-divider {
+    margin-inline: -1.5rem;
+  }
 }
 
 .ticket-divider::before,
@@ -97,13 +108,11 @@ body {
 }
 
 .ticket-divider::before {
-  left: -29px;
-  clip-path: inset(0 0 0 50%);
+  left: -9px;
 }
 
 .ticket-divider::after {
-  right: -29px;
-  clip-path: inset(0 50% 0 0);
+  right: -9px;
 }
 
 /* Gate subtle hover lifts strictly to pointer devices so touch never janks */

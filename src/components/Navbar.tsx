@@ -43,11 +43,11 @@ export function Navbar({
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#181614]/10 bg-[#F6F2EA]/88 backdrop-blur-xl shadow-[inset_0_-1px_0_rgba(255,255,255,0.65)]">
+    <header className="sticky top-0 z-50 w-full max-w-full overflow-x-clip border-b border-[#181614]/10 bg-[#F6F2EA]/88 backdrop-blur-xl shadow-[inset_0_-1px_0_rgba(255,255,255,0.65)]">
       {/* Top Almanac Dispatch Strip */}
       <div className="border-b border-[#F6F2EA]/10 bg-[#121C16] text-[#F6F2EA]">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8 font-mono text-[11px] tracking-[0.08em]">
-          <div className="flex items-center gap-2.5 truncate">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-8 font-mono text-[10px] sm:text-[11px] tracking-[0.06em] sm:tracking-[0.08em]">
+          <div className="flex min-w-0 flex-1 items-center gap-2">
             <LivePulseDot />
             <span className="truncate uppercase">
               Book One Live on Amazon • Volumes II &amp; III In Progress
@@ -76,25 +76,25 @@ export function Navbar({
       {/* Main Navigation Row */}
       <nav
         aria-label="Primary navigation"
-        className="mx-auto flex h-[74px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
+        className="mx-auto flex h-[68px] sm:h-[74px] max-w-7xl items-center justify-between gap-2 sm:gap-4 px-4 sm:px-6 lg:px-8"
       >
         <a
           href="#home"
-          className="group flex shrink-0 items-center gap-3 rounded-xl py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84A27]"
+          className="group flex min-w-0 flex-1 lg:flex-none items-center gap-2.5 sm:gap-3 rounded-xl py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84A27]"
         >
           <span
             aria-hidden="true"
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#121C16] p-[3px] shadow-sm transition-transform duration-200 group-hover:scale-[1.03]"
+            className="grid h-9 w-9 sm:h-11 sm:w-11 shrink-0 place-items-center rounded-xl bg-[#121C16] p-[3px] shadow-sm transition-transform duration-200 group-hover:scale-[1.03]"
           >
-            <span className="grid h-full w-full place-items-center rounded-[9px] border border-dashed border-[#C7903B]/80 font-display text-base font-bold text-[#F6F2EA]">
+            <span className="grid h-full w-full place-items-center rounded-[8px] sm:rounded-[9px] border border-dashed border-[#C7903B]/80 font-display text-sm sm:text-base font-bold text-[#F6F2EA]">
               UC
             </span>
           </span>
-          <span className="flex flex-col leading-tight">
-            <span className="font-display text-lg sm:text-xl font-semibold tracking-tight text-[#181614]">
+          <span className="flex min-w-0 flex-col leading-tight">
+            <span className="truncate font-display text-[15px] sm:text-lg xl:text-xl font-semibold tracking-tight text-[#181614]">
               Uncle Charles Can Help
             </span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7A7165]">
+            <span className="truncate font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#7A7165]">
               By Charles Geer
             </span>
           </span>
@@ -128,10 +128,10 @@ export function Navbar({
             type="button"
             onClick={onOpenBag}
             aria-label={`Open shopping bag (${bagCount} items)`}
-            className="pressable inline-flex items-center gap-2 rounded-full bg-[#121C16] px-4 py-2.5 text-xs font-semibold text-[#F6F2EA] shadow-sm hover:bg-[#1B2A21]"
+            className="pressable inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-[#121C16] px-3 sm:px-4 py-2 sm:py-2.5 text-xs font-semibold text-[#F6F2EA] shadow-sm hover:bg-[#1B2A21]"
           >
             <ShoppingBag size={16} weight="duotone" className="text-[#C7903B]" />
-            <span>Bag</span>
+            <span className="hidden sm:inline">Bag</span>
             <motion.span
               key={bagCount}
               initial={{ scale: 0.85, opacity: 0.7 }}

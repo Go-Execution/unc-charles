@@ -49,7 +49,7 @@ export function MerchShowcase({
       <div
         role="tablist"
         aria-label="Filter Uncle Charles goods by category"
-        className="inline-flex flex-wrap items-center gap-1.5 rounded-2xl border border-[#181614]/12 bg-[#ECE5D7]/80 p-1.5"
+        className="flex flex-wrap w-full sm:w-fit max-w-full items-center gap-1.5 rounded-2xl border border-[#181614]/12 bg-[#ECE5D7]/80 p-1.5"
       >
         {FILTER_TABS.map((tab) => {
           const isActive = activeTab === tab.id;
@@ -191,7 +191,7 @@ export function MerchShowcase({
                           [product.id]: e.target.value,
                         }))
                       }
-                      className="min-w-0 flex-1 rounded-xl border border-[#181614]/18 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#181614] focus:border-[#121C16] focus:outline-none"
+                      className="w-full sm:w-auto min-w-0 flex-1 rounded-xl border border-[#181614]/18 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#181614] focus:border-[#121C16] focus:outline-none"
                     >
                       {product.variants.map((v) => (
                         <option key={v} value={v}>

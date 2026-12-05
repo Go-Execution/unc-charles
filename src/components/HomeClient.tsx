@@ -279,7 +279,7 @@ export function HomeClient() {
         onOpenChapter={() => setReaderTarget({ type: "chapter" })}
       />
 
-      <main id="main-content" className="relative">
+      <main id="main-content" className="relative w-full max-w-full overflow-x-clip">
         {/* =================================================================
             HERO: ASYMMETRIC ATELIER + PERFORATED READER TICKET
            ================================================================= */}
@@ -291,16 +291,16 @@ export function HomeClient() {
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
               {/* Left 7 Columns: Editorial Positioning & CTAs */}
-              <div className="lg:col-span-7 space-y-7">
+              <div className="min-w-0 lg:col-span-7 space-y-7">
                 <Reveal distance={motionTokens.distance.sm}>
-                  <div className="inline-flex items-center gap-2.5 rounded-full border border-[#181614]/14 bg-[#ECE5D7]/80 px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#181614]">
-                    <Sparkle size={14} weight="fill" className="text-[#B84A27]" />
+                  <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-2xl sm:rounded-full border border-[#181614]/14 bg-[#ECE5D7]/80 px-3.5 sm:px-4 py-1.5 font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[#181614]">
+                    <Sparkle size={14} weight="fill" className="shrink-0 text-[#B84A27]" />
                     <span>Author Charles Geer • Books, Gear &amp; Guidance</span>
                   </div>
                 </Reveal>
 
                 <Reveal delay={0.06}>
-                  <h1 className="font-display text-4xl sm:text-5xl xl:text-[3.85rem] font-semibold tracking-tight leading-[1.05] text-[#181614]">
+                  <h1 className="font-display text-[2.15rem] sm:text-5xl xl:text-[3.85rem] font-semibold tracking-tight leading-[1.06] text-[#181614] break-words">
                     Plain-spoken wisdom when life gets tangled&mdash;
                     <span className="mt-1 block italic font-medium text-[#B84A27]">
                       because Uncle Charles can help.
@@ -319,31 +319,31 @@ export function HomeClient() {
                 </Reveal>
 
                 <Reveal delay={0.18}>
-                  <div className="flex flex-wrap items-center gap-3.5 pt-1">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 pt-1">
                     <a
                       href="#books"
-                      className="pressable inline-flex items-center gap-2.5 rounded-full bg-[#B84A27] px-7 py-4 text-sm font-semibold text-[#FCF9F3] shadow-[0_14px_32px_-10px_rgba(184,74,39,0.55)] hover:bg-[#9E3B1C]"
+                      className="pressable inline-flex items-center justify-center gap-2.5 rounded-full bg-[#B84A27] px-6 sm:px-7 py-3.5 sm:py-4 text-sm font-semibold text-[#FCF9F3] shadow-[0_14px_32px_-10px_rgba(184,74,39,0.55)] hover:bg-[#9E3B1C]"
                     >
                       <span>Explore Book One on Amazon</span>
-                      <ArrowUpRight size={17} weight="bold" />
+                      <ArrowUpRight size={17} weight="bold" className="shrink-0" />
                     </a>
 
                     <button
                       type="button"
                       onClick={() => setReaderTarget({ type: "chapter" })}
-                      className="pressable inline-flex items-center gap-2 rounded-full border border-[#181614]/22 bg-[#FCFAF5] px-6 py-4 text-sm font-semibold text-[#181614] hover:border-[#181614]/45"
+                      className="pressable inline-flex items-center justify-center gap-2 rounded-full border border-[#181614]/22 bg-[#FCFAF5] px-6 py-3.5 sm:py-4 text-sm font-semibold text-[#181614] hover:border-[#181614]/45"
                     >
                       <BookOpenText
                         size={17}
                         weight="duotone"
-                        className="text-[#B84A27]"
+                        className="shrink-0 text-[#B84A27]"
                       />
                       <span>Read Chapter 1 Free</span>
                     </button>
 
                     <a
                       href="#merch"
-                      className="pressable inline-flex items-center gap-1.5 px-2 py-2 text-sm font-semibold text-[#121C16] underline decoration-[#C7903B] decoration-2 underline-offset-4 hover:text-[#B84A27]"
+                      className="pressable inline-flex items-center justify-center sm:justify-start gap-1.5 px-2 py-2 text-sm font-semibold text-[#121C16] underline decoration-[#C7903B] decoration-2 underline-offset-4 hover:text-[#B84A27]"
                     >
                       <span>Shop Cups, Hats &amp; Tees</span>
                       <ArrowDown size={15} weight="bold" />
@@ -383,8 +383,8 @@ export function HomeClient() {
               </div>
 
               {/* Right 5 Columns: Real Photography Book Stage + Perforated Lead Ticket */}
-              <div className="lg:col-span-5">
-                <Reveal delay={0.14} className="mx-auto max-w-[470px] lg:ml-auto lg:mr-0">
+              <div className="min-w-0 lg:col-span-5">
+                <Reveal delay={0.14} className="mx-auto w-full max-w-[470px] lg:ml-auto lg:mr-0">
                   <MouseTiltFrame>
                     <div className="atelier-card overflow-hidden rounded-[28px] p-2.5">
                       <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-[22px] bg-[#181614]">
@@ -427,7 +427,7 @@ export function HomeClient() {
                   {/* Perforated Tear-Off Reader Pass Ticket (Email Capture Lead Magnet) */}
                   <aside
                     aria-labelledby="reader-pass-heading"
-                    className="reader-ticket relative z-10 mx-2 sm:mx-4 -mt-6 rounded-2xl p-5 sm:p-6"
+                    className="reader-ticket relative z-10 mx-0 sm:mx-4 -mt-5 sm:-mt-6 rounded-2xl p-5 sm:p-6"
                   >
                     <div className="flex items-center justify-between gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em]">
                       <span className="text-[#524B42]">Reader Pass • No. 001</span>
@@ -517,7 +517,7 @@ export function HomeClient() {
             {/* Flagship Book Card (Asymmetric 5/7 Split) */}
             <Reveal className="atelier-card-dark rounded-[30px] p-5 sm:p-8 lg:p-10">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                <div className="lg:col-span-5">
+                <div className="min-w-0 lg:col-span-5">
                   <div className="relative overflow-hidden rounded-2xl border border-[#F6F2EA]/12 aspect-[4/4.5] bg-[#0B120E]">
                     <img
                       src="/images/book-hero.jpg"
@@ -536,7 +536,7 @@ export function HomeClient() {
                   </div>
                 </div>
 
-                <div className="lg:col-span-7 space-y-6">
+                <div className="min-w-0 lg:col-span-7 space-y-6">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <span className="rounded-full border border-[#C7903B]/45 bg-[#C7903B]/15 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F1C980]">
                       Volume I • Out Now on Amazon
@@ -602,25 +602,25 @@ export function HomeClient() {
                     })}
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3.5 pt-2">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 pt-2">
                     <a
                       href={CLIENT_INFO.amazonUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="pressable inline-flex items-center gap-2.5 rounded-full bg-[#B84A27] px-7 py-4 text-sm font-semibold text-[#FCF9F3] shadow-lg hover:bg-[#9E3B1C]"
+                      className="pressable inline-flex items-center justify-center gap-2.5 rounded-full bg-[#B84A27] px-6 sm:px-7 py-3.5 sm:py-4 text-sm font-semibold text-[#FCF9F3] shadow-lg hover:bg-[#9E3B1C]"
                     >
                       <span>
                         Buy {activeEdition.label} ({activeEdition.price})
                       </span>
-                      <ArrowUpRight size={17} weight="bold" />
+                      <ArrowUpRight size={17} weight="bold" className="shrink-0" />
                     </a>
 
                     <button
                       type="button"
                       onClick={() => setReaderTarget({ type: "chapter" })}
-                      className="pressable inline-flex items-center gap-2 rounded-full border border-[#F6F2EA]/25 bg-transparent px-6 py-4 text-sm font-semibold text-[#F6F2EA] hover:border-[#F6F2EA]/60 hover:bg-[#F6F2EA]/6"
+                      className="pressable inline-flex items-center justify-center gap-2 rounded-full border border-[#F6F2EA]/25 bg-transparent px-6 py-3.5 sm:py-4 text-sm font-semibold text-[#F6F2EA] hover:border-[#F6F2EA]/60 hover:bg-[#F6F2EA]/6"
                     >
-                      <BookBookmark size={17} weight="duotone" className="text-[#C7903B]" />
+                      <BookBookmark size={17} weight="duotone" className="shrink-0 text-[#C7903B]" />
                       <span>Read Sample Chapter</span>
                     </button>
                   </div>
@@ -736,7 +736,7 @@ export function HomeClient() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
               {/* Left 6 Columns: Sticky Curriculum & Coaching Vision */}
-              <div className="lg:col-span-6 lg:sticky lg:top-28 space-y-6">
+              <div className="min-w-0 lg:col-span-6 lg:sticky lg:top-28 space-y-6">
                 <Reveal className="space-y-3">
                   <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#B84A27]">
                     03 / Courses &amp; Coaching Roadmap
@@ -806,7 +806,7 @@ export function HomeClient() {
               </div>
 
               {/* Right 6 Columns: Founding Cohort Waitlist Capture */}
-              <Reveal delay={0.1} className="lg:col-span-6">
+              <Reveal delay={0.1} className="min-w-0 lg:col-span-6">
                 <div className="atelier-card rounded-[30px] p-6 sm:p-9 border-2 border-[#181614]/18">
                   <div className="inline-flex items-center gap-2 rounded-full bg-[#121C16] px-3.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C7903B]">
                     <Compass size={14} weight="fill" />
@@ -944,7 +944,7 @@ export function HomeClient() {
             {/* Asymmetric Bento 2.0 Layout (7 / 5 split instead of generic 3 equal cards) */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               {/* Featured Dispatch #01 (7 cols) */}
-              <Reveal className="lg:col-span-7">
+              <Reveal className="min-w-0 lg:col-span-7">
                 <article className="atelier-card hover-lift h-full rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#7A7165]">
@@ -1001,7 +1001,7 @@ export function HomeClient() {
               </Reveal>
 
               {/* Stacked Dispatches #02 & #03 (5 cols) */}
-              <StaggerGroup className="lg:col-span-5 flex flex-col gap-6">
+              <StaggerGroup className="min-w-0 lg:col-span-5 flex flex-col gap-6">
                 {BLOG_DISPATCHES.slice(1).map((post) => (
                   <StaggerItem
                     key={post.id}
@@ -1069,7 +1069,7 @@ export function HomeClient() {
                   </p>
                 </div>
 
-                <div className="lg:col-span-5">
+                <div className="min-w-0 lg:col-span-5">
                   <form
                     onSubmit={handleBlogSubSubmit}
                     noValidate
@@ -1207,7 +1207,7 @@ export function HomeClient() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
               {/* Left 5 Columns: Direct Phone & Email Cards */}
-              <Reveal className="lg:col-span-5 space-y-6">
+              <Reveal className="min-w-0 lg:col-span-5 space-y-6">
                 <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#B84A27]">
                   06 / Direct Contact &amp; Mailbag
                 </p>
@@ -1258,7 +1258,7 @@ export function HomeClient() {
               </Reveal>
 
               {/* Right 7 Columns: Interactive Contact Form */}
-              <Reveal delay={0.1} className="lg:col-span-7">
+              <Reveal delay={0.1} className="min-w-0 lg:col-span-7">
                 <div className="atelier-card rounded-[30px] p-6 sm:p-9">
                   <h3 className="font-display text-2xl font-semibold text-[#181614]">
                     Write a Note to Uncle Charles
@@ -1409,7 +1409,7 @@ export function HomeClient() {
       {/* ===================================================================
           PRINT-HOUSE COLOPHON FOOTER
          =================================================================== */}
-      <footer className="bg-[#0E1511] text-[#F6F2EA] pt-16 pb-10">
+      <footer className="w-full max-w-full overflow-x-clip bg-[#0E1511] text-[#F6F2EA] pt-16 pb-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex flex-col md:flex-row justify-between gap-10 pb-10 border-b border-[#F6F2EA]/10">
             <div className="max-w-md space-y-3">
@@ -1506,7 +1506,7 @@ export function HomeClient() {
 
           <div
             aria-hidden="true"
-            className="select-none text-center font-display text-3xl sm:text-5xl lg:text-7xl font-bold tracking-tight text-[#F6F2EA]/[0.07]"
+            className="select-none break-words text-center font-display text-[clamp(1.65rem,7.2vw,4.5rem)] leading-tight font-bold tracking-tight text-[#F6F2EA]/[0.07]"
           >
             UNCLE CHARLES CAN HELP
           </div>
