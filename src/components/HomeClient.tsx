@@ -26,13 +26,10 @@ import {
   BOOK_EDITIONS,
   CLIENT_INFO,
   COACHING_TRACKS,
-  MERCH_PRODUCTS,
   UPCOMING_BOOKS,
-  type MerchProduct,
 } from "@/data/siteData";
 import { motionTokens, springs } from "@/lib/motion-tokens";
 import {
-  LivePulseDot,
   MouseTiltFrame,
   Reveal,
   ScrollProgressBar,
@@ -40,8 +37,6 @@ import {
   StaggerItem,
 } from "@/components/MotionPrimitives";
 import { Navbar } from "@/components/Navbar";
-import { MerchShowcase } from "@/components/MerchShowcase";
-import { BagDrawer, type CartItem } from "@/components/BagDrawer";
 import { ReaderModal, type ReaderModalTarget } from "@/components/ReaderModal";
 
 function isValidEmail(email: string): boolean {
@@ -51,10 +46,7 @@ function isValidEmail(email: string): boolean {
 export function HomeClient() {
   const reduce = useReducedMotion();
   const heroEmailRef = useRef<HTMLInputElement>(null);
-
-  // Shopping Bag State
-  const [cart, setCart] = useState<CartItem[]>([]);
-  const [bagOpen, setBagOpen] = useState(false);
+  const coachingSectionRef = useRef<HTMLElement>(null);
 
   // Reader Modal State (Chapter 1 or Blog Dispatch)
   const [readerTarget, setReaderTarget] = useState<ReaderModalTarget>(null);
@@ -114,77 +106,16 @@ export function HomeClient() {
     }, 3400);
   }, []);
 
-  // Cart Actions
-  const handleAddToCart = useCallback(
-    (product: MerchProduct, variant: string) => {
-      const key = `${product.id}::${variant}`;
-      setCart((prev) => {
-        const existing = prev.find((item) => item.key === key);
-        if (existing) {
-          return prev.map((item) =>
-            item.key === key ? { ...item, qty: item.qty + 1 } : item
-          );
-        }
-        return [
-          ...prev,
-          {
-            key,
-            id: product.id,
-            title: product.title,
-            price: product.price,
-            image: product.image,
-            variant,
-            qty: 1,
-          },
-        ];
-      });
-      setBagOpen(true);
-    },
-    []
-  );
-
-  const handleAddBundle = useCallback(() => {
-    const key = "morning-chapter-bundle::Mug + Dad Cap + Signature Tee (L)";
-    setCart((prev) => {
-      const existing = prev.find((item) => item.key === key);
-      if (existing) {
-        return prev.map((item) =>
-          item.key === key ? { ...item, qty: item.qty + 1 } : item
-        );
-      }
-      return [
-        ...prev,
-        {
-          key,
-          id: "morning-chapter-bundle",
-          title: "“Morning Chapter” 3-Piece Reader Bundle",
-          price: 74,
-          image: "/images/merch-mug.jpg",
-          variant: "Ceramic Mug + Washed Dad Cap + Signature Tee (L)",
-          qty: 1,
-        },
-      ];
-    });
-    setBagOpen(true);
-  }, []);
-
-  const handleUpdateQty = useCallback((key: string, delta: number) => {
-    setCart((prev) =>
-      prev
-        .map((item) =>
-          item.key === key ? { ...item, qty: item.qty + delta } : item
-        )
-        .filter((item) => item.qty > 0)
-    );
-  }, []);
-
-  const handleRemoveCartItem = useCallback((key: string) => {
-    setCart((prev) => prev.filter((item) => item.key !== key));
-  }, []);
-
   const focusHeroSubscribe = useCallback(() => {
     heroEmailRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
     setTimeout(() => heroEmailRef.current?.focus(), 420);
+  }, []);
+
+  const scrollToCoaching = useCallback(() => {
+    coachingSectionRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
   }, []);
 
   const toggleWaitlistTopic = (topic: string) => {
@@ -222,7 +153,7 @@ export function HomeClient() {
     }
     setBlogSubStatus({
       type: "success",
-      msg: `Subscribed (${blogEmail.trim()})! Tuesday dispatches & merch perks unlocked.`,
+      msg: `Subscribed (${blogEmail.trim()})! Watch your inbox on Tuesdays for new dispatches.`,
     });
     setBlogEmail("");
   };
@@ -267,17 +198,11 @@ export function HomeClient() {
     setContactMessage("");
   };
 
-  const totalBagCount = cart.reduce((sum, item) => sum + item.qty, 0);
-
   return (
     <>
       <ScrollProgressBar />
 
-      <Navbar
-        bagCount={totalBagCount}
-        onOpenBag={() => setBagOpen(true)}
-        onOpenChapter={() => setReaderTarget({ type: "chapter" })}
-      />
+      <Navbar onOpenChapter={() => setReaderTarget({ type: "chapter" })} />
 
       <main id="main-content" className="relative w-full max-w-full overflow-x-clip">
         {/* =================================================================
@@ -295,7 +220,7 @@ export function HomeClient() {
                 <Reveal distance={motionTokens.distance.sm}>
                   <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-2xl sm:rounded-full border border-[#181614]/14 bg-[#ECE5D7]/80 px-3.5 sm:px-4 py-1.5 font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[#181614]">
                     <Sparkle size={14} weight="fill" className="shrink-0 text-[#B84A27]" />
-                    <span>Author Charles Geer • Books, Gear &amp; Guidance</span>
+                    <span>Author Charles Geer • Books, Dispatches &amp; Mentorship</span>
                   </div>
                 </Reveal>
 
@@ -311,10 +236,9 @@ export function HomeClient() {
                 <Reveal delay={0.12}>
                   <p className="max-w-[58ch] text-base sm:text-lg text-[#524B42] leading-relaxed">
                     Home to <strong className="text-[#181614]">Charles Geer’s</strong>{" "}
-                    published book on Amazon, upcoming follow-up volumes, sturdy
-                    morning mugs, broken-in caps, heavyweight cotton tees, and
-                    weekly porch dispatches—with practical courses and coaching on
-                    the horizon.
+                    published book on Amazon, two upcoming follow-up volumes, and
+                    weekly plain-English field notes—with practical self-paced
+                    courses and 1-on-1 coaching on the horizon.
                   </p>
                 </Reveal>
 
@@ -342,10 +266,10 @@ export function HomeClient() {
                     </button>
 
                     <a
-                      href="#merch"
+                      href="#coaching"
                       className="pressable inline-flex items-center justify-center sm:justify-start gap-1.5 px-2 py-2 text-sm font-semibold text-[#121C16] underline decoration-[#C7903B] decoration-2 underline-offset-4 hover:text-[#B84A27]"
                     >
-                      <span>Shop Cups, Hats &amp; Tees</span>
+                      <span>Courses &amp; Coaching</span>
                       <ArrowDown size={15} weight="bold" />
                     </a>
                   </div>
@@ -364,10 +288,10 @@ export function HomeClient() {
                     </div>
                     <div>
                       <dt className="font-display text-xl font-semibold text-[#181614]">
-                        Everyday Goods
+                        Porch Dispatches
                       </dt>
                       <dd className="mt-0.5 text-xs sm:text-sm text-[#524B42]">
-                        Ceramic cups, washed caps &amp; 6.5 oz cotton tees
+                        Weekly practical stories &amp; reader Q&amp;A letters
                       </dd>
                     </div>
                     <div>
@@ -375,7 +299,7 @@ export function HomeClient() {
                         Next Horizon
                       </dt>
                       <dd className="mt-0.5 text-xs sm:text-sm text-[#524B42]">
-                        Porch blog letters, courses &amp; 1-on-1 coaching
+                        Self-paced playbooks &amp; 1-on-1 coaching waitlist
                       </dd>
                     </div>
                   </dl>
@@ -441,8 +365,8 @@ export function HomeClient() {
                       Get Chapter 1 + The Weekly Porch Letter
                     </h2>
                     <p className="mt-1 text-xs sm:text-sm text-[#524B42]">
-                      First word on Books 2 &amp; 3, subscriber merch drops, and
-                      early coaching seats.
+                      First word on Books 2 &amp; 3, weekly practical dispatches,
+                      and early coaching seats.
                     </p>
 
                     <div className="ticket-divider my-4" aria-hidden="true" />
@@ -699,39 +623,12 @@ export function HomeClient() {
         </section>
 
         {/* =================================================================
-            SECTION 02: CUPS, HATS & T-SHIRTS STOREFRONT
-           ================================================================= */}
-        <section id="merch" className="py-20 sm:py-28">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-            <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-              <div className="space-y-3">
-                <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#B84A27]">
-                  02 / Everyday Goods &amp; Apparel
-                </p>
-                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.08] text-[#181614] max-w-2xl">
-                  Built to carry daily: heavyweight cups, broken-in caps &amp;
-                  signature tees.
-                </h2>
-              </div>
-              <p className="max-w-md text-sm sm:text-base text-[#524B42] leading-relaxed">
-                Filter by category, pick your size or glaze finish, and test the
-                live slide-over bag drawer.
-              </p>
-            </Reveal>
-
-            <MerchShowcase
-              onAddToCart={handleAddToCart}
-              onAddBundle={handleAddBundle}
-            />
-          </div>
-        </section>
-
-        {/* =================================================================
-            SECTION 03: COURSES & COACHING ROADMAP (STICKY SPLIT + WAITLIST)
+            SECTION 02: COURSES & COACHING ROADMAP (STICKY SPLIT + WAITLIST)
            ================================================================= */}
         <section
+          ref={coachingSectionRef}
           id="coaching"
-          className="border-y border-[#181614]/10 bg-[#ECE5D7]/65 py-20 sm:py-28"
+          className="border-b border-[#181614]/10 bg-[#ECE5D7]/65 py-20 sm:py-28"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -739,7 +636,7 @@ export function HomeClient() {
               <div className="min-w-0 lg:col-span-6 lg:sticky lg:top-28 space-y-6">
                 <Reveal className="space-y-3">
                   <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#B84A27]">
-                    03 / Courses &amp; Coaching Roadmap
+                    02 / Courses &amp; Coaching Roadmap
                   </p>
                   <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.08] text-[#181614]">
                     Next from Uncle Charles: practical courses &amp; kitchen-table
@@ -921,27 +818,27 @@ export function HomeClient() {
         </section>
 
         {/* =================================================================
-            SECTION 04: THE PORCH BLOG & CONTENT-TO-EMAIL BENTO FLYWHEEL
+            SECTION 03: THE PORCH BLOG & CONTENT-TO-EMAIL BENTO FLYWHEEL
            ================================================================= */}
         <section id="blog" className="py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
             <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div className="space-y-3">
                 <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#B84A27]">
-                  04 / The Porch Blog &amp; Reader Flywheel
+                  03 / The Porch Blog &amp; Reader Dispatches
                 </p>
                 <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.08] text-[#181614] max-w-2xl">
-                  Helpful field notes that bring people in, capture emails &amp;
-                  move books and gear.
+                  Helpful field notes that bring readers in, capture emails &amp;
+                  connect to the books.
                 </h2>
               </div>
               <p className="max-w-md text-sm sm:text-base text-[#524B42] leading-relaxed">
                 Tap any dispatch below to open the built-in article reader and
-                see how every post connects to Charles’s email list and store.
+                see how every post grows Charles’s reader list.
               </p>
             </Reveal>
 
-            {/* Asymmetric Bento 2.0 Layout (7 / 5 split instead of generic 3 equal cards) */}
+            {/* Asymmetric Bento 2.0 Layout (7 / 5 split) */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               {/* Featured Dispatch #01 (7 cols) */}
               <Reveal className="min-w-0 lg:col-span-7">
@@ -1060,12 +957,12 @@ export function HomeClient() {
                   </div>
                   <h3 className="font-display text-2xl sm:text-3xl font-semibold">
                     Turn casual blog readers into lifelong book &amp; coaching
-                    buyers.
+                    subscribers.
                   </h3>
                   <p className="text-sm text-[#C9C1B2] max-w-xl">
                     Get one plain-spoken dispatch every Tuesday morning—plus
-                    launch alerts for Volumes II &amp; III and subscriber-only
-                    merch perks.
+                    release alerts for Volumes II &amp; III and early-bird
+                    coaching invitations.
                   </p>
                 </div>
 
@@ -1113,7 +1010,7 @@ export function HomeClient() {
         </section>
 
         {/* =================================================================
-            SECTION 05: ABOUT CHARLES GEER ("WHY UNCLE CHARLES CAN HELP")
+            SECTION 04: ABOUT CHARLES GEER ("WHY UNCLE CHARLES CAN HELP")
            ================================================================= */}
         <section
           id="about"
@@ -1154,7 +1051,7 @@ export function HomeClient() {
               {/* Right 7 Columns: Narrative Story & Values */}
               <Reveal delay={0.1} className="lg:col-span-7 space-y-6">
                 <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#B84A27]">
-                  05 / About Charles Geer
+                  04 / About Charles Geer
                 </p>
 
                 <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.08] text-[#181614]">
@@ -1172,8 +1069,8 @@ export function HomeClient() {
                 <p className="text-sm sm:text-base text-[#524B42] leading-relaxed">
                   Founded by author <strong className="text-[#181614]">Charles Geer</strong>,{" "}
                   <em>Uncle Charles Can Help</em> brings together published and
-                  upcoming Amazon books, durable everyday gear worth wearing, and
-                  practical blogs and future coaching built for real life.
+                  upcoming Amazon books, plain-spoken weekly dispatches, and
+                  practical courses and future coaching built for real life.
                 </p>
 
                 <blockquote className="atelier-card rounded-2xl border-l-4 border-l-[#C7903B] p-5 sm:p-6">
@@ -1184,9 +1081,8 @@ export function HomeClient() {
                   />
                   <p className="font-display text-lg sm:text-xl italic text-[#181614] leading-relaxed">
                     “Good help should never feel complicated. Sometimes all it
-                    takes is an honest page, a warm mug in your hand, and
-                    somebody reminding you that you have more tools than you
-                    think.”
+                    takes is an honest page, twenty quiet minutes, and somebody
+                    reminding you that you have more tools than you think.”
                   </p>
                   <cite className="mt-2 block font-mono text-xs not-italic uppercase tracking-[0.16em] text-[#B84A27]">
                     — Charles Geer
@@ -1198,7 +1094,7 @@ export function HomeClient() {
         </section>
 
         {/* =================================================================
-            SECTION 06: CONTACT & READER MAILBAG
+            SECTION 05: CONTACT & READER MAILBAG
            ================================================================= */}
         <section
           id="contact"
@@ -1209,7 +1105,7 @@ export function HomeClient() {
               {/* Left 5 Columns: Direct Phone & Email Cards */}
               <Reveal className="min-w-0 lg:col-span-5 space-y-6">
                 <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#B84A27]">
-                  06 / Direct Contact &amp; Mailbag
+                  05 / Direct Contact &amp; Mailbag
                 </p>
                 <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight leading-[1.1] text-[#181614]">
                   Send a blog question, bulk book request, or coaching inquiry.
@@ -1340,7 +1236,6 @@ export function HomeClient() {
                             Ask Uncle Charles (Question for the Blog)
                           </option>
                           <option>Books &amp; Bulk Amazon Orders</option>
-                          <option>Cups, Hats &amp; T-Shirts Storefront</option>
                           <option>Upcoming Courses &amp; Coaching</option>
                           <option>General Hello</option>
                         </select>
@@ -1427,8 +1322,8 @@ export function HomeClient() {
                 </div>
               </div>
               <p className="text-sm text-[#C9C1B2] leading-relaxed">
-                Books on Amazon, everyday cups, hats, and heavyweight tees,
-                honest weekly field notes, and upcoming practical coaching.
+                Books on Amazon, upcoming follow-up volumes, honest weekly field
+                notes, and practical courses and coaching on the horizon.
               </p>
               <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#C7903B]">
                 <a href={`mailto:${CLIENT_INFO.email}`} className="hover:underline">
@@ -1458,13 +1353,13 @@ export function HomeClient() {
                     </a>
                   </li>
                   <li>
-                    <a href="#merch" className="hover:text-[#F6F2EA]">
-                      Cups, Hats &amp; Tees
+                    <a href="#coaching" className="hover:text-[#F6F2EA]">
+                      Courses &amp; Coaching
                     </a>
                   </li>
                   <li>
-                    <a href="#coaching" className="hover:text-[#F6F2EA]">
-                      Courses &amp; Coaching
+                    <a href="#blog" className="hover:text-[#F6F2EA]">
+                      The Porch Blog
                     </a>
                   </li>
                 </ul>
@@ -1475,11 +1370,6 @@ export function HomeClient() {
                   Reader Hub
                 </p>
                 <ul className="space-y-2 text-[#C9C1B2]">
-                  <li>
-                    <a href="#blog" className="hover:text-[#F6F2EA]">
-                      The Porch Blog
-                    </a>
-                  </li>
                   <li>
                     <a href="#about" className="hover:text-[#F6F2EA]">
                       About Charles Geer
@@ -1523,21 +1413,12 @@ export function HomeClient() {
         </div>
       </footer>
 
-      {/* Slide-over Shopping Bag Drawer */}
-      <BagDrawer
-        isOpen={bagOpen}
-        items={cart}
-        onClose={() => setBagOpen(false)}
-        onUpdateQty={handleUpdateQty}
-        onRemove={handleRemoveCartItem}
-      />
-
       {/* Sample Chapter & Blog Dispatch Reader Modal */}
       <ReaderModal
         target={readerTarget}
         onClose={() => setReaderTarget(null)}
-        onAddProduct={handleAddToCart}
         onJumpToSubscribe={focusHeroSubscribe}
+        onJumpToCoaching={scrollToCoaching}
       />
 
       {/* Spring Toast Notification */}

@@ -3,19 +3,18 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
+  ArrowUpRight,
   BookOpenText,
   List,
   PhoneCall,
-  ShoppingBag,
   X,
 } from "@phosphor-icons/react";
 import { CLIENT_INFO } from "@/data/siteData";
-import { motionTokens, springs } from "@/lib/motion-tokens";
+import { motionTokens } from "@/lib/motion-tokens";
 import { LivePulseDot } from "@/components/MotionPrimitives";
 
 const NAV_ITEMS = [
   { label: "Books", href: "#books" },
-  { label: "Cups, Hats & Tees", href: "#merch" },
   { label: "Courses & Coaching", href: "#coaching" },
   { label: "Blog", href: "#blog" },
   { label: "About", href: "#about" },
@@ -23,12 +22,8 @@ const NAV_ITEMS = [
 ];
 
 export function Navbar({
-  bagCount,
-  onOpenBag,
   onOpenChapter,
 }: {
-  bagCount: number;
-  onOpenBag: () => void;
   onOpenChapter: () => void;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -101,7 +96,7 @@ export function Navbar({
         </a>
 
         {/* Desktop Links */}
-        <div className="hidden lg:flex items-center gap-6 xl:gap-7">
+        <div className="hidden lg:flex items-center gap-6 xl:gap-8">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
@@ -114,7 +109,7 @@ export function Navbar({
         </div>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onOpenChapter}
@@ -124,24 +119,13 @@ export function Navbar({
             <span>Free Chapter</span>
           </button>
 
-          <button
-            type="button"
-            onClick={onOpenBag}
-            aria-label={`Open shopping bag (${bagCount} items)`}
-            className="pressable inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-[#121C16] px-3 sm:px-4 py-2 sm:py-2.5 text-xs font-semibold text-[#F6F2EA] shadow-sm hover:bg-[#1B2A21]"
+          <a
+            href="#contact"
+            className="pressable hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#121C16] px-4 py-2.5 text-xs font-semibold text-[#F6F2EA] shadow-sm hover:bg-[#1B2A21]"
           >
-            <ShoppingBag size={16} weight="duotone" className="text-[#C7903B]" />
-            <span className="hidden sm:inline">Bag</span>
-            <motion.span
-              key={bagCount}
-              initial={{ scale: 0.85, opacity: 0.7 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={springs.bouncy}
-              className="grid min-w-[20px] h-5 place-items-center rounded-full bg-[#C7903B] px-1.5 font-mono text-[11px] font-bold text-[#121C16]"
-            >
-              {bagCount}
-            </motion.span>
-          </button>
+            <span>Get in Touch</span>
+            <ArrowUpRight size={14} weight="bold" className="text-[#C7903B]" />
+          </a>
 
           <button
             type="button"

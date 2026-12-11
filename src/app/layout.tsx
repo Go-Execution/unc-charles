@@ -8,13 +8,13 @@ import "@fontsource/ibm-plex-mono/600.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Uncle Charles Can Help | Books, Everyday Goods & Guidance by Charles Geer",
+  title: "Uncle Charles Can Help | Books, Dispatches & Guidance by Charles Geer",
   description:
-    "Official home of Uncle Charles Can Help by author Charles Geer. Explore Book One on Amazon, upcoming book releases, signature ceramic mugs, washed caps, heavyweight cotton tees, practical field notes, and early-access courses & coaching.",
+    "Official home of Uncle Charles Can Help by author Charles Geer. Explore Book One on Amazon, upcoming book releases, practical weekly field notes, and early-access courses & coaching.",
   openGraph: {
     title: "Uncle Charles Can Help | By Charles Geer",
     description:
-      "Books on Amazon, signature cups, hats, and heavyweight tees, practical weekly dispatches, and upcoming coaching from Charles Geer.",
+      "Books on Amazon, practical weekly dispatches, and upcoming courses & coaching from Charles Geer.",
     type: "website",
   },
 };

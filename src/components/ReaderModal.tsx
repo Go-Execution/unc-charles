@@ -5,15 +5,13 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowUpRight,
   BookBookmark,
-  ShoppingBag,
+  Compass,
   X,
 } from "@phosphor-icons/react";
 import {
   BLOG_DISPATCHES,
   CLIENT_INFO,
-  MERCH_PRODUCTS,
   SAMPLE_CHAPTER,
-  type MerchProduct,
 } from "@/data/siteData";
 import { motionTokens, springs } from "@/lib/motion-tokens";
 
@@ -25,13 +23,13 @@ export type ReaderModalTarget =
 export function ReaderModal({
   target,
   onClose,
-  onAddProduct,
   onJumpToSubscribe,
+  onJumpToCoaching,
 }: {
   target: ReaderModalTarget;
   onClose: () => void;
-  onAddProduct: (product: MerchProduct, variant: string) => void;
   onJumpToSubscribe: () => void;
+  onJumpToCoaching: () => void;
 }) {
   const reduce = useReducedMotion();
 
@@ -53,10 +51,6 @@ export function ReaderModal({
     target?.type === "blog"
       ? BLOG_DISPATCHES.find((d) => d.id === target.id)
       : null;
-
-  const pairedProduct = dispatch
-    ? MERCH_PRODUCTS.find((p) => p.id === dispatch.pairedProductId)
-    : MERCH_PRODUCTS[0];
 
   return (
     <AnimatePresence>
@@ -156,17 +150,17 @@ export function ReaderModal({
                     : dispatch?.takeawayRule}
                 </div>
 
-                {/* Built-in Content -> Email + Product Flywheel Callout */}
+                {/* Built-in Content -> Email & Book/Coaching Callout */}
                 <div className="atelier-card rounded-2xl p-5 space-y-3.5">
                   <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#B84A27]">
                     {target.type === "chapter"
                       ? "Continue Reading on Amazon"
-                      : "Content-to-Email & Merch Flywheel"}
+                      : "Reader Flywheel"}
                   </p>
                   <h3 className="font-display text-lg sm:text-xl font-semibold text-[#181614]">
                     {target.type === "chapter"
-                      ? "Order Book One on Amazon — or Pair It With a Morning Mug"
-                      : "Enjoyed this dispatch? Join the Tuesday Porch List or grab the paired gear."}
+                      ? "Order Book One on Amazon — or Reserve Priority Coaching Access"
+                      : "Enjoyed this dispatch? Join the Tuesday Porch List or explore Book One."}
                   </h3>
                   <div className="flex flex-wrap items-center gap-3 pt-1">
                     {target.type === "chapter" ? (
@@ -193,21 +187,17 @@ export function ReaderModal({
                       </button>
                     )}
 
-                    {pairedProduct && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          onClose();
-                          onAddProduct(pairedProduct, pairedProduct.variants[0]);
-                        }}
-                        className="pressable inline-flex items-center gap-2 rounded-xl border border-[#181614]/18 bg-white px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#181614]"
-                      >
-                        <ShoppingBag size={15} weight="duotone" className="text-[#B84A27]" />
-                        <span>
-                          Add {pairedProduct.title} (${pairedProduct.price})
-                        </span>
-                      </button>
-                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onClose();
+                        onJumpToCoaching();
+                      }}
+                      className="pressable inline-flex items-center gap-2 rounded-xl border border-[#181614]/18 bg-white px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#181614]"
+                    >
+                      <Compass size={15} weight="duotone" className="text-[#B84A27]" />
+                      <span>Join Courses &amp; Coaching Waitlist</span>
+                    </button>
                   </div>
                 </div>
               </div>
