@@ -6,9 +6,13 @@ import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "@fontsource/ibm-plex-mono/600.css";
 import "./globals.css";
+import { SiteShell } from "@/components/SiteShell";
 
 export const metadata: Metadata = {
-  title: "Uncle Charles Can Help | Books, Dispatches & Guidance by Charles Geer",
+  title: {
+    default: "Uncle Charles Can Help | Books, Dispatches & Guidance by Charles Geer",
+    template: "%s | Uncle Charles Can Help",
+  },
   description:
     "Official home of Uncle Charles Can Help by author Charles Geer. Explore Book One on Amazon, upcoming book releases, practical weekly field notes, and early-access courses & coaching.",
   openGraph: {
@@ -43,7 +47,7 @@ export default function RootLayout({
           }}
         />
 
-        {children}
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );

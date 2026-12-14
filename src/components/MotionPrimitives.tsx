@@ -39,20 +39,27 @@ export function Reveal({
   delay = 0,
   distance = motionTokens.distance.md,
   className = "",
+  id,
 }: {
   children: React.ReactNode;
   delay?: number;
   distance?: number;
   className?: string;
+  id?: string;
 }) {
   const reduce = useReducedMotion();
 
   if (reduce) {
-    return <div className={className}>{children}</div>;
+    return (
+      <div id={id} className={className}>
+        {children}
+      </div>
+    );
   }
 
   return (
     <motion.div
+      id={id}
       initial={{ opacity: 0, y: distance }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.14 }}

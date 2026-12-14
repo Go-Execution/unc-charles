@@ -1,4 +1,4 @@
-# Uncle Charles Can Help — Next.js + Motion 1-Page Website
+# Uncle Charles Can Help — Full Multi-Page Website
 
 > **Client:** Charles Geer (`duffergp@outlook.com` | `(702) 824-4811`)  
 > **Brand:** Uncle Charles Can Help  
@@ -6,21 +6,15 @@
 
 ---
 
-## Key Architecture & Craft
+## Pages & Route Map
 
-- **60fps GPU-Composited Motion (`motion-foundations` + `motion-patterns` + `fixing-motion-performance`):**
-  - Shared `motionTokens` & `springs` presets (`src/lib/motion-tokens.ts`).
-  - Strictly animates `transform` (`translate`, `scale`, `scaleX`, `rotateX/Y`) and `opacity` — zero layout thrashing, zero scroll event listeners mutating React state.
-  - Shared-element `layoutId` sliding format cards on the Book Edition selector.
-  - Mouse-only 3D spring book pedestal (`pointerType === "mouse"` guard) so mobile touch scrolling stays 100% native and lag-free.
-  - Full `prefers-reduced-motion` support and visibility-paused micro-animations.
-- **100% Real Photography:** Curated, verified, watermark-free real camera photography stored locally in `public/images/` (zero AI-generated images).
-- **Complete Author & Reader Flywheel on 1 Page:**
-  1. **Home Hero + Perforated Reader Pass Ticket** (instant email lead capture + Chapter 1 preview)
-  2. **01 / Books on Amazon + Upcoming Volumes II & III**
-  3. **02 / Courses & 1-on-1 Coaching Roadmap + Founding Reader Waitlist**
-  4. **03 / The Porch Blog Bento Showcase + Built-In Article Reader Modal**
-  5. **04 / About Charles Geer & 05 / Direct Contact (`duffergp@outlook.com` | `(702) 824-4811`)**
+- **`/` (`src/app/page.tsx`)** — Editorial Home Hub: Asymmetric Hero + Perforated Reader Pass Ticket, Flagship Amazon Book & Upcoming Volumes preview, Courses & Coaching waitlist preview, Porch Blog Bento showcase, About Charles Geer, and Direct Contact strip.
+- **`/books` (`src/app/books/page.tsx`)** — Complete Publishing Ledger: Interactive Amazon format picker (`Paperback / Hardcover / Kindle`), 6-chapter expandable guide, browser Sample Chapter reader, Upcoming Volumes II & III launch alert form, and bulk/book-club inquiry callout.
+- **`/coaching` (`src/app/coaching/page.tsx`)** — Courses & Kitchen-Table Coaching: Interactive format explorer (`Track 01: 4-Module Self-Paced Playbook` & `Track 02: 3-Step 1-on-1 Coaching`), Founding Cohort Waitlist (`25% Founding Reader credit`), and Coaching FAQ accordion.
+- **`/blog` (`src/app/blog/page.tsx`)** — The Porch Blog Archive: Featured lead dispatch, `layoutId` category tabs (`Decision Making`, `Momentum & Craft`, `Reader Mailbag`, `Everyday Habits`), live keyword search, and Tuesday Porch Letter subscription.
+- **`/blog/[slug]` (`src/app/blog/[slug]/page.tsx`)** — Individual Static Article Pages: Full drop-cap prose, Kitchen-Table Rule callout, in-article perforated Reader Pass email capture, Amazon Book CTA, and related dispatches.
+- **`/about` (`src/app/about/page.tsx`)** — About Charles Geer: Origin story, study photography, 4 Kitchen-Table Principles, 4-stage platform roadmap, and speaking/podcast invitation.
+- **`/contact` (`src/app/contact/page.tsx`)** — Direct Desk & Reader Mailbag: Clickable `duffergp@outlook.com` & `(702) 824-4811` channels and a 3-mode inquiry form (`Ask Uncle Charles` anonymous blog mailbag, `Books & Speaking`, `Coaching & General`).
 
 ---
 
@@ -29,10 +23,5 @@
 ```bash
 npm install
 npm run dev
-```
-
-Production build:
-
-```bash
 npm run build
 ```

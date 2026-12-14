@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowUpRight,
   BookOpenText,
@@ -10,16 +12,17 @@ import {
   X,
 } from "@phosphor-icons/react";
 import { CLIENT_INFO } from "@/data/siteData";
-import { motionTokens } from "@/lib/motion-tokens";
+import { motionTokens, springs } from "@/lib/motion-tokens";
 import { LivePulseDot } from "@/components/MotionPrimitives";
 
-const NAV_ITEMS = [
-  { label: "Books", href: "#books" },
-  { label: "Courses & Coaching", href: "#coaching" },
-  { label: "Blog", href: "#blog" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
-];
+export const NAV_ITEMS = [
+  { label: "Home", href: "/" },
+  { label: "Books", href: "/books" },
+  { label: "Courses & Coaching", href: "/coaching" },
+  { label: "Blog", href: "/blog" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+] as const;
 
 export function Navbar({
   onOpenChapter,
@@ -27,6 +30,12 @@ export function Navbar({
   onOpenChapter: () => void;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
+  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -37,8 +46,13 @@ export function Navbar({
     return () => window.removeEventListener("keydown", onKey);
   }, [mobileOpen]);
 
+  const isRouteActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
   return (
-    <header className="sticky top-0 z-50 w-full max-w-full overflow-x-clip border-b border-[#181614]/10 bg-[#F6F2EA]/88 backdrop-blur-xl shadow-[inset_0_-1px_0_rgba(255,255,255,0.65)]">
+    <header className="sticky top-0 z-50 w-full max-w-full overflow-x-clip border-b border-[#181614]/10 bg-[#F6F2EA]/90 backdrop-blur-xl shadow-[inset_0_-1px_0_rgba(255,255,255,0.65)]">
       {/* Top Almanac Dispatch Strip */}
       <div className="border-b border-[#F6F2EA]/10 bg-[#121C16] text-[#F6F2EA]">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-8 font-mono text-[10px] sm:text-[11px] tracking-[0.06em] sm:tracking-[0.08em]">
@@ -73,8 +87,8 @@ export function Navbar({
         aria-label="Primary navigation"
         className="mx-auto flex h-[68px] sm:h-[74px] max-w-7xl items-center justify-between gap-2 sm:gap-4 px-4 sm:px-6 lg:px-8"
       >
-        <a
-          href="#home"
+        <Link
+          href="/"
           className="group flex min-w-0 flex-1 lg:flex-none items-center gap-2.5 sm:gap-3 rounded-xl py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84A27]"
         >
           <span
@@ -93,19 +107,34 @@ export function Navbar({
               By Charles Geer
             </span>
           </span>
-        </a>
+        </Link>
 
-        {/* Desktop Links */}
-        <div className="hidden lg:flex items-center gap-6 xl:gap-8">
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="pressable whitespace-nowrap text-sm font-medium text-[#524B42] hover:text-[#181614] rounded-md px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84A27]"
-            >
-              {item.label}
-            </a>
-          ))}
+        {/* Desktop Links with shared layoutId active pill */}
+        <div className="hidden lg:flex items-center gap-1.5 xl:gap-2">
+          {NAV_ITEMS.map((item) => {
+            const active = isRouteActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={`pressable relative whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84A27] ${
+                  active
+                    ? "text-[#181614] font-semibold"
+                    : "text-[#524B42] hover:text-[#181614]"
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId={reduce ? undefined : "activeDesktopNavPill"}
+                    transition={springs.snappy}
+                    className="absolute inset-0 rounded-full border border-[#181614]/14 bg-[#ECE5D7]/90"
+                  />
+                )}
+                <span className="relative z-10">{item.label}</span>
+              </Link>
+            );
+          })}
         </div>
 
         {/* Right Actions */}
@@ -119,13 +148,13 @@ export function Navbar({
             <span>Free Chapter</span>
           </button>
 
-          <a
-            href="#contact"
+          <Link
+            href="/contact"
             className="pressable hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#121C16] px-4 py-2.5 text-xs font-semibold text-[#F6F2EA] shadow-sm hover:bg-[#1B2A21]"
           >
             <span>Get in Touch</span>
             <ArrowUpRight size={14} weight="bold" className="text-[#C7903B]" />
-          </a>
+          </Link>
 
           <button
             type="button"
@@ -154,16 +183,27 @@ export function Navbar({
             className="lg:hidden border-t border-[#181614]/12 bg-[#FCFAF5] px-4 py-5 sm:px-6 shadow-xl"
           >
             <div className="flex flex-col divide-y divide-[#181614]/8">
-              {NAV_ITEMS.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="py-3.5 font-display text-lg font-medium text-[#181614] active:opacity-70"
-                >
-                  {item.label}
-                </a>
-              ))}
+              {NAV_ITEMS.map((item) => {
+                const active = isRouteActive(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex items-center justify-between py-3.5 font-display text-lg font-medium active:opacity-70 ${
+                      active ? "text-[#B84A27] font-semibold" : "text-[#181614]"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    {active && (
+                      <span className="rounded-full bg-[#B84A27]/12 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#B84A27]">
+                        Current
+                      </span>
+                    )}
+                  </Link>
+                );
+              })}
             </div>
             <div className="mt-4 flex flex-col gap-2.5 pt-3 border-t border-[#181614]/10">
               <button
