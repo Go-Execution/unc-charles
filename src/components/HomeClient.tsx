@@ -954,23 +954,47 @@ export function HomeClient() {
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <Reveal className="lg:col-span-5 space-y-4">
+            <Reveal className="min-w-0 lg:col-span-5 space-y-4">
+              {/* Primary Portrait Frame */}
               <div className="atelier-card overflow-hidden rounded-3xl p-3">
-                <div className="aspect-[4/4.3] overflow-hidden rounded-2xl bg-[#181614]">
+                <div className="aspect-square overflow-hidden rounded-2xl bg-[#181614]">
                   <img
-                    src="/images/author-desk.jpg"
-                    alt="Black and gold fountain pen resting on an open manuscript notebook"
+                    src="/images/charles-geer-portrait.jpg"
+                    alt="Charles Geer — Author and Founder of Uncle Charles Can Help"
                     loading="lazy"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover object-top"
                   />
                 </div>
-                <div className="flex items-center justify-between gap-3 px-2 pt-3.5 pb-1">
+                <div className="flex flex-wrap items-center justify-between gap-2 px-2 pt-3.5 pb-1">
                   <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7A7165]">
-                    From the Desk of
+                    Founder &amp; Author
                   </span>
                   <strong className="font-display text-base text-[#181614]">
-                    Charles Geer • Author &amp; Founder
+                    Charles Geer • Uncle Charles Can Help
                   </strong>
+                </div>
+              </div>
+
+              {/* Secondary Portrait & Credential Card */}
+              <div className="atelier-card rounded-3xl p-3.5 flex items-center gap-4">
+                <div className="h-24 w-24 sm:h-28 sm:w-28 shrink-0 overflow-hidden rounded-2xl bg-[#181614]">
+                  <img
+                    src="/images/charles-geer-glasses.jpg"
+                    alt="Studio portrait of author Charles Geer wearing eyeglasses"
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+                <div className="min-w-0 space-y-1 pr-1">
+                  <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-[#B84A27]">
+                    From the Desk of Charles Geer
+                  </span>
+                  <p className="font-display text-base sm:text-lg font-semibold text-[#181614] leading-snug">
+                    Published Amazon Author &amp; Practical Mentor
+                  </p>
+                  <p className="text-xs text-[#524B42] leading-relaxed">
+                    {CLIENT_INFO.locationLabel} • Books, Porch Dispatches &amp; Coaching
+                  </p>
                 </div>
               </div>
             </Reveal>

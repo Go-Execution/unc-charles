@@ -137,17 +137,17 @@ export function AboutPageClient() {
               </Reveal>
             </div>
 
-            {/* Right 5 Cols: Study Frame */}
-            <Reveal delay={0.14} className="min-w-0 lg:col-span-5 space-y-4">
+            {/* Right 5 Cols: Official Studio Portrait */}
+            <Reveal delay={0.14} className="min-w-0 lg:col-span-5">
               <div className="atelier-card overflow-hidden rounded-3xl p-3">
-                <div className="aspect-[4/4.4] overflow-hidden rounded-2xl bg-[#181614]">
+                <div className="aspect-square overflow-hidden rounded-2xl bg-[#181614]">
                   <img
-                    src="/images/author-desk.jpg"
-                    alt="Fountain pen resting on an open manuscript journal on Charles Geer's desk"
-                    className="h-full w-full object-cover"
+                    src="/images/charles-geer-portrait.jpg"
+                    alt="Official studio portrait of author Charles Geer, founder of Uncle Charles Can Help"
+                    className="h-full w-full object-cover object-top"
                   />
                 </div>
-                <div className="flex items-center justify-between gap-3 px-2 pt-3.5 pb-1">
+                <div className="flex flex-wrap items-center justify-between gap-2 px-2 pt-3.5 pb-1">
                   <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7A7165]">
                     Founder &amp; Author
                   </span>
@@ -155,14 +155,6 @@ export function AboutPageClient() {
                     {CLIENT_INFO.authorName} • {CLIENT_INFO.locationLabel}
                   </strong>
                 </div>
-              </div>
-
-              <div className="rounded-2xl border border-dashed border-[#181614]/22 bg-[#ECE5D7]/65 px-4 py-3 text-xs text-[#524B42]">
-                <span className="font-mono font-semibold uppercase tracking-wider text-[#181614]">
-                  Official Author Portrait:{" "}
-                </span>
-                Reserved for Charles Geer’s approved studio headshot prior to
-                final launch.
               </div>
             </Reveal>
           </div>
@@ -174,17 +166,48 @@ export function AboutPageClient() {
          =================================================================== */}
       <section className="py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
-          <Reveal className="atelier-card rounded-3xl border-l-4 border-l-[#C7903B] p-7 sm:p-10 max-w-4xl">
-            <Quotes size={28} weight="fill" className="text-[#C7903B] mb-3" />
-            <p className="font-display text-2xl sm:text-3xl italic text-[#181614] leading-snug">
-              “Good help should never feel complicated. Sometimes all it takes
-              is an honest page, twenty quiet minutes, and somebody reminding
-              you that you have more tools than you think.”
-            </p>
-            <cite className="mt-4 block font-mono text-xs not-italic uppercase tracking-[0.18em] text-[#B84A27]">
-              — Charles Geer, Author of Uncle Charles Can Help
-            </cite>
-          </Reveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <Reveal className="min-w-0 lg:col-span-4">
+              <div className="atelier-card overflow-hidden rounded-3xl p-3">
+                <div className="aspect-square overflow-hidden rounded-2xl bg-[#181614]">
+                  <img
+                    src="/images/charles-geer-glasses.jpg"
+                    alt="Executive studio portrait of author Charles Geer wearing eyeglasses"
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+                <div className="px-2 pt-3 pb-1 flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#B84A27] font-semibold">
+                    The Voice Behind the Books
+                  </span>
+                  <span className="font-display text-sm font-semibold text-[#181614]">
+                    Charles Geer
+                  </span>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.08} className="min-w-0 lg:col-span-8">
+              <div className="atelier-card rounded-3xl border-l-4 border-l-[#C7903B] p-7 sm:p-10 space-y-4">
+                <Quotes size={28} weight="fill" className="text-[#C7903B]" />
+                <p className="font-display text-2xl sm:text-3xl italic text-[#181614] leading-snug">
+                  “Good help should never feel complicated. Sometimes all it
+                  takes is an honest page, twenty quiet minutes, and somebody
+                  reminding you that you have more tools than you think.”
+                </p>
+                <p className="text-sm sm:text-base text-[#524B42] leading-relaxed">
+                  Across his Amazon books, Tuesday Porch Letters, and upcoming
+                  coaching cohorts, Charles Geer writes for folks who want
+                  practical clarity without the fluff—grounded in lived
+                  experience and straight-talking respect.
+                </p>
+                <cite className="block font-mono text-xs not-italic uppercase tracking-[0.18em] text-[#B84A27]">
+                  — Charles Geer, Author of Uncle Charles Can Help
+                </cite>
+              </div>
+            </Reveal>
+          </div>
 
           <div className="space-y-8">
             <Reveal className="space-y-2">
